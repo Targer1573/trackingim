@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracking IM AMA East Kalimantan</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#eef4ef;--ink:#12301f;--mute:#5c7266;--card:#fff;--line:#d9e5dc;--g1:#0b4a2a;--g2:#1f8a4c;--sh:0 6px 20px rgba(11,74,42,.12)}
+[data-theme=dark]{--bg:#0a1510;--ink:#e6f1ea;--mute:#8fa89a;--card:#12231a;--line:#22382b;--sh:0 6px 20px rgba(0,0,0,.4)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif}
+.app{display:grid;grid-template-columns:150px 1fr;min-height:100vh}
+.sb{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 10px;color:#fff;background:linear-gradient(180deg,#0f5e35,#0a4527 60%,#083a20)}
+.logo{text-align:center;margin-bottom:34px}.logo span{font-size:34px;display:block;line-height:1}.logo b{font-size:26px;font-weight:800;letter-spacing:1px}.logo small{display:block;font-size:9px;opacity:.85}
+.mn{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:11px 12px;border-radius:12px;font-size:14px;font-weight:600;opacity:.92;margin-bottom:6px}
+.mn:hover{background:rgba(255,255,255,.14)}.mn.on{background:#27b35f;opacity:1}
+.tg{margin-top:auto;font-style:italic;font-size:13px;line-height:1.35;padding:0 8px 6px}
+.hero{position:relative;height:270px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.tx{position:relative;padding:44px 30px}
+.hero h1{margin:0 0 14px;color:#0b4a2a;font-size:clamp(28px,4.4vw,52px);line-height:1.05;font-weight:800;text-shadow:0 0 12px rgba(255,255,255,.7)}
+.chip{display:inline-block;background:rgba(240,250,240,.95);color:var(--g1);padding:7px 16px;border-radius:14px;font-weight:600;font-size:14px;box-shadow:var(--sh)}
+.tr{position:absolute;top:16px;right:20px;display:flex;gap:10px;align-items:center;z-index:2}
+.adm{background:rgba(255,255,255,.93);color:var(--g1);border-radius:99px;padding:5px 14px 5px 6px;display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600}
+.adm i{width:28px;height:28px;border-radius:50%;background:var(--g1);display:grid;place-items:center;font-style:normal;font-size:14px}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;border:0;background:#fff;font-size:18px;cursor:pointer;padding:0;box-shadow:var(--sh)}
+.ib b{position:absolute;top:-3px;right:-3px;background:#e5484d;color:#fff;font-size:11px;min-width:18px;height:18px;border-radius:9px;display:grid;place-items:center}
+.ib.on{outline:3px solid #27b35f}
+.drone{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px)}}
+main{padding:0 20px 8px;margin-top:-34px;position:relative}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+.kpi{position:relative;overflow:hidden;display:flex;gap:12px;align-items:center;text-align:left;border:0;border-bottom:6px solid var(--c);border-radius:18px;padding:14px;cursor:pointer;font:inherit;color:inherit;background:linear-gradient(150deg,var(--card) 45%,color-mix(in srgb,var(--c) 22%,var(--card)));box-shadow:var(--sh);transition:.2s}
+.kpi::after{content:attr(data-i);position:absolute;right:10px;bottom:2px;font-size:46px;opacity:.12}
+.kpi:hover{transform:translateY(-4px)}.kpi.on{outline:3px solid var(--c)}
+.ic{flex:none;width:46px;height:46px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:21px;box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.kpi b{display:block;font-size:32px;font-weight:800;line-height:1}
+.kpi span{display:block;font-size:12px;color:var(--mute);line-height:1.2;margin-top:3px}
+.grid{display:grid;grid-template-columns:1.05fr 1.15fr .95fr;gap:16px;margin-bottom:18px}
+.card{background:var(--card);border-radius:18px;box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 14px;background:linear-gradient(90deg,#0b4a2a,#14733f);color:#fff}
+.ch h2{margin:0 auto 0 0;font-size:16px}.ch .g{font-size:20px}
+.sl{background:rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:4px 5px 4px 12px;font:inherit;font-size:12px;text-decoration:none;border:0;cursor:pointer}
+.sl i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);margin-left:6px;font-style:normal}
+.cb{padding:16px;flex:1;position:relative}
+.cb::after{content:"🌿";position:absolute;left:8px;bottom:0;font-size:40px;opacity:.15}
+.st{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.st .cv{flex:0 0 180px;height:180px}
+.lg{display:flex;flex-direction:column;gap:4px}
+.lg button{border:0;background:none;color:var(--ink);padding:3px 6px;font:inherit;font-size:13px;text-align:left;cursor:pointer;border-radius:8px}
+.lg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:var(--c)}
+.lg .on{background:color-mix(in srgb,var(--c) 18%,var(--card));font-weight:700}
+.ring{width:190px;height:190px;border-radius:50%;margin:4px auto 14px;display:grid;place-items:center;box-shadow:0 0 24px rgba(39,160,90,.35)}
+.ring span{width:140px;height:140px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:38px;font-weight:800}
+.pc{text-align:center}
+.cp{display:inline-flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--g2) 14%,var(--card));padding:7px 14px;border-radius:99px;font-size:13px;font-weight:600}
+.ck{width:20px;height:20px;border-radius:50%;background:#27a05a;color:#fff;display:grid;place-items:center;font-size:12px}
+.pl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pk{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line)}.pk.ok{border-left:4px solid #27a05a}.pk.no{border-left:4px solid #f2992e}
+.tb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px}
+.tb h2{margin:0 auto 0 0;font-size:16px}.tb input{flex:1 1 200px;max-width:300px}
+input,.btn{font:inherit;padding:8px 14px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--ink)}
+.btn{cursor:pointer;background:var(--g1);color:#fff;border-color:var(--g1)}
+.act{padding:0 16px;display:flex;flex-wrap:wrap;gap:6px;font-size:13px;color:var(--mute);align-items:center}
+.fc{border:0;background:var(--g1);color:#fff;border-radius:99px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
+.sc{overflow-x:auto;padding:0 8px 8px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:12px;white-space:nowrap}th.s{cursor:pointer}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--g2) 8%,var(--card))}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;color:#fff;font-size:12px;font-weight:600;white-space:nowrap;background:var(--c)}
+.ft{margin-top:10px;padding:16px;display:flex;justify-content:center;align-items:center;gap:14px;color:#fff;letter-spacing:3px;font-size:13px;background:linear-gradient(90deg,#0b4a2a,#14733f);border-radius:22px 0 0 0}
+.ft::before,.ft::after{content:"";width:70px;height:1px;background:rgba(255,255,255,.5)}
+dialog{border:0;border-radius:20px;padding:22px;max-width:480px;width:calc(100% - 32px);background:var(--card);color:var(--ink);box-shadow:var(--sh)}
+dialog::backdrop{background:rgba(0,0,0,.45)}dialog h3{margin:0 0 10px}dialog p{margin:6px 0}dialog dl{margin:0 0 14px;display:grid;grid-template-columns:90px 1fr;gap:6px}dialog dt{color:var(--mute)}dialog dd{margin:0}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.grid .card:first-child{grid-column:1/-1}}
+@media(max-width:760px){.app{display:block}.sb{position:static;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:4px}.logo{margin:0 10px 0 0}.logo span,.tg{display:none}.mn{margin:0;white-space:nowrap}.grid{grid-template-columns:1fr}.adm{display:none}.hero{height:250px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sb">
+  <div class="logo"><span>🌿</span><b>AMA</b><small>Agro Mandiri Abadi</small></div>
+  <a class="mn on" href="#" data-m="dash">🏠 Dashboard</a>
+  <a class="mn" href="#" data-m="detail">📊 Detail Data</a>
+  <a class="mn" href="#" data-m="peta">📍 Peta Area</a>
+  <a class="mn" href="#" data-m="laporan">📄 Laporan</a>
+  <a class="mn" href="#" data-m="set">⚙️ Pengaturan</a>
+  <div class="tg">Bersama<br>Membangun<br>Pertanian<br>Berkelanjutan</div>
+</aside>
+<div class="ct">
+<header class="hero">
+  <svg viewBox="0 0 1200 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3f3"/><stop offset="1" stop-color="#f1f8ee"/></linearGradient>
+      <linearGradient id="fd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58a653"/><stop offset="1" stop-color="#2e7a3a"/></linearGradient>
+      <linearGradient id="lf" x1="0" y1="0" x2="1" y2="0"><stop offset=".35" stop-color="#e6f3f3"/><stop offset="1" stop-color="#e6f3f3" stop-opacity="0"/></linearGradient>
+      <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".75" style="stop-color:var(--bg);stop-opacity:0"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>
+      <g id="palm"><path d="M0 0Q4-50 0-100" stroke="#5b3d24" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <g fill="#1a6a3a"><path d="M0-100Q-32-128-66-100Q-32-110 0-100Z"/><path d="M0-100Q32-128 66-100Q32-110 0-100Z"/><path d="M0-100Q-24-138-52-142Q-22-122 0-100Z"/><path d="M0-100Q24-138 52-142Q22-122 0-100Z"/><path d="M0-100Q0-144-5-156Q9-132 0-100Z"/></g></g>
+    </defs>
+    <rect width="1200" height="300" fill="url(#sk)"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="300" cy="60" rx="80" ry="14"/><ellipse cx="370" cy="48" rx="50" ry="12"/><ellipse cx="880" cy="40" rx="70" ry="11"/><ellipse cx="1120" cy="70" rx="55" ry="10"/></g>
+    <path d="M330 150L470 105L600 135L760 82L930 128L1080 95L1200 125V210H330Z" fill="#6d9fb0" opacity=".75"/>
+    <path d="M300 165L520 125L700 150L900 115L1200 150V215H300Z" fill="#4c8a63"/>
+    <path d="M300 168Q700 142 1200 152V300H300Z" fill="url(#fd)"/>
+    <rect width="640" height="300" fill="url(#lf)"/>
+    <g id="palms"></g>
+    <path d="M650 300Q950 285 1200 190V300Z" fill="#2fa05a" opacity=".92"/>
+    <path d="M800 300Q1000 292 1200 238V300Z" fill="#7fd08d" opacity=".85"/>
+    <path d="M0 0Q70 8 130 80Q55 68 0 0Z" fill="#2e9a58" opacity=".85"/><path d="M0 24Q42 56 74 130Q22 96 0 24Z" fill="#1f7a45" opacity=".8"/>
+    <rect width="1200" height="300" fill="url(#fade)"/>
+    <g transform="translate(790 70)"><g class="drone">
+      <path d="M-10 12L10 12L46 84L-46 84Z" fill="#fff" opacity=".18"/>
+      <path d="M-15-4L-38-14M15-4L38-14" stroke="#1b2b22" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="-38" cy="-17" rx="18" ry="3" fill="#1b2b22" opacity=".6"/><ellipse cx="38" cy="-17" rx="18" ry="3" fill="#1b2b22" opacity=".6"/>
+      <rect x="-16" y="-7" width="32" height="14" rx="6" fill="#1b2b22"/><circle cy="11" r="4.5" fill="#0c0f0d"/>
+    </g></g>
+  </svg>
+  <div class="tr"><div class="adm"><i>👤</i>Admin Dashboard ⌄</div><button class="ib" id="bell" title="IM belum Done melebihi batas hari">🔔<b id="bn">0</b></button></div>
+  <div class="tx"><h1>Tracking IM AMA<br>East Kalimantan</h1><span class="chip">📅 <span id="tgl"></span></span></div>
+</header>
+<main>
+  <section class="kpis" id="kpis"></section>
+  <section class="grid">
+    <div class="card"><div class="ch"><span class="g">◔</span><h2>Status IM</h2><a class="sl" href="#detail">Selengkapnya<i>→</i></a></div>
+      <div class="cb"><div class="st"><div class="cv"><canvas id="cS"></canvas></div><div class="lg" id="lg"></div></div></div></div>
+    <div class="card"><div class="ch"><span class="g">▥</span><h2>IM per pengirim</h2><a class="sl" href="#detail">Selengkapnya<i>→</i></a></div>
+      <div class="cb"><div class="cv" style="height:230px"><canvas id="cP"></canvas></div></div></div>
+    <div class="card"><div class="ch"><span class="g">◎</span><h2>LPJ-PDO Kebun</h2><button class="sl" id="pdoBtn">Selengkapnya<i>→</i></button></div>
+      <div class="cb pc"><div class="ring" id="ring"></div><div class="cp" id="pdoTxt"></div><div class="pl" id="pdoList" hidden></div></div></div>
+  </section>
+  <section class="card" id="detail">
+    <div class="tb"><h2>Daftar IM <small id="jml" style="font-weight:400;color:var(--mute)"></small></h2><input id="cari" type="search" placeholder="Cari perihal atau pengirim…"><button class="btn" id="csv">⬇ Unduh CSV</button></div>
+    <div class="act" id="act"></div>
+    <div class="sc"><table><thead><tr><th class="s" data-k="tanggal">Diterima ↕</th><th class="s" data-k="umur">Umur ↕</th><th>Pengirim</th><th>Perihal</th><th>Prioritas</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div>
+  </section>
+</main>
+<div class="ft">🌿 Digitalisasi untuk Pertanian yang Lebih Baik</div>
+</div></div>
+<dialog id="dlg"></dialog>
+<script>
+// Data dari Excel. Edit/ganti bagian ini saat ada IM baru.
+const DATA_IM = [
+ {
+  "no": 1,
+  "tanggal": "2026-07-24",
+  "pengirim": "Enos Pamasi",
+  "perihal": "IM JME - Revisi Pengajuan titi panen",
+  "prioritas": "Tinggi",
+  "status": "Proses Review Department terkait",
+  "catatan": "Dalam tahap review Engginering"
+ },
+ {
+  "no": 2,
+  "tanggal": "2026-06-04",
+  "pengirim": "Enos Pamasi",
+  "perihal": "IM Permohonan Pembangunan Rumah Staff, G5 dan G2 Unbudgeted",
+  "prioritas": "Tinggi",
+  "status": "Proses Review Department terkait",
+  "catatan": "Dalam tahap review Engginering"
+ },
+ {
+  "no": 3,
+  "tanggal": "2026-08-13",
+  "pengirim": "Ronda Ginting",
+  "perihal": "IM IME No.114 Permohonan Izin Perubahan Pembuatan parit security drain swakelola",
+  "prioritas": "Tinggi",
+  "status": "Proses Review Department terkait",
+  "catatan": "Dalam tahap review Engginering"
+ },
+ {
+  "no": 4,
+  "tanggal": "2026-09-03",
+  "pengirim": "Ronda Ginting",
+  "perihal": "IM Percepatan pengadaan Pompa Bertekanan Tinggi",
+  "prioritas": "Tinggi",
+  "status": "Done",
+  "catatan": ""
+ },
+ {
+  "no": 5,
+  "tanggal": "2026-08-21",
+  "pengirim": "Ilhamuddin Purba",
+  "perihal": "IM IME - PTA Icat Harvesting Tools",
+  "prioritas": "Tinggi",
+  "status": "Done",
+  "catatan": ""
+ },
+ {
+  "no": 6,
+  "tanggal": "2026-09-03",
+  "pengirim": "Ronda Ginting",
+  "perihal": "IM - AMA Kaltim Permohonan Update BJR",
+  "prioritas": "Sedang",
+  "status": "Done",
+  "catatan": ""
+ },
+ {
+  "no": 7,
+  "tanggal": "2026-09-08",
+  "pengirim": "Hadi Sutarno",
+  "perihal": "IM KME -Permohonan No WBS Baru (Pengganti) Pekerjaan Timbun Tanah di Plasma KME",
+  "prioritas": "Tinggi",
+  "status": "Proses Review OAD",
+  "catatan": "Dalam Tahap review OAD"
+ },
+ {
+  "no": 8,
+  "tanggal": "2026-09-03",
+  "pengirim": "Hadi Sutarno",
+  "perihal": "IM KME - Permohonan Rental Unit Excavator PC70",
+  "prioritas": "Tinggi",
+  "status": "Proses Review OAD",
+  "catatan": "Dalam Tahap review OAD"
+ },
+ {
+  "no": 9,
+  "tanggal": "2026-09-09",
+  "pengirim": "Ilhamuddin Purba",
+  "perihal": "IM IME - Permohonan WBS Unbudgeted Genset Div 04 lama",
+  "prioritas": "Tinggi",
+  "status": "Proses Review OAD",
+  "catatan": "Dalam Tahap review OAD"
+ }
+];
+const DATA_PDO = [{"kebun": "AMA Office", "status": "Done"}, {"kebun": "Pahu Makmur", "status": "Done"}, {"kebun": "Isuy Makmur", "status": "Done"}, {"kebun": "Kedang Makmur", "status": "Done"}, {"kebun": "Jelau Makmur", "status": "Done"}, {"kebun": "Tanjung Makmur", "status": "Done"}, {"kebun": "Plasma PME", "status": "Done"}, {"kebun": "Pahu Makmur POM", "status": "Done"}, {"kebun": "Isuy Makmur POM", "status": "Done"}, {"kebun": "IMF Kaltim", "status": "Done"}, {"kebun": "IMF Kalbar", "status": "Done"}];
+
+
+// ===== Pengaturan =====
+let LIMIT_HARI = 30; // IM belum Done lebih dari ini dianggap perlu perhatian (lonceng)
+const ST = [
+  {k:"Proses Review OAD", c:"#f2992e", i:"📋", l:"Proses Review OAD"},
+  {k:"Proses Review Department terkait", c:"#2f7fd1", i:"🕒", l:"Proses Review Dept. terkait"},
+  {k:"Progress Approval", c:"#7a4fc4", i:"✅", l:"Progress Approval"},
+  {k:"Done", c:"#27a05a", i:"🏁", l:"Done"}];
+const WARNA = Object.fromEntries(ST.map(s => [s.k, s.c]));
+
+// ===== Alat bantu =====
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const umur = t => Math.max(0, Math.floor((Date.now() - new Date(t)) / 864e5));
+const tgl = t => new Date(t).toLocaleDateString("id-ID", {day:"2-digit", month:"short", year:"numeric"});
+const telat = d => d.status !== "Done" && umur(d.tanggal) > LIMIT_HARI;
+const count = (a, k) => a.reduce((h, x) => (h[x[k]] = (h[x[k]] || 0) + 1, h), {});
+const F = {cari:"", status:"", pengirim:"", telat:false};
+let sort = {k:"tanggal", d:-1}, G = {}, totalNow = 0;
+
+function toggle(k, v) { F[k] = F[k] === v ? "" : v; render(); }
+function lolos(d, skip) {
+  const q = F.cari.toLowerCase();
+  return (skip === "status" || !F.status || d.status === F.status) &&
+    (skip === "pengirim" || !F.pengirim || d.pengirim === F.pengirim) &&
+    (!F.telat || telat(d)) && (!q || (d.perihal + " " + d.pengirim).toLowerCase().includes(q));
+}
+const sel = skip => DATA_IM.filter(d => lolos(d, skip));
+function tween(el, to) {
+  const from = +el.textContent || 0;
+  if (from === to || matchMedia("(prefers-reduced-motion:reduce)").matches) { el.textContent = to; return; }
+  const t0 = performance.now();
+  (function f(t) { const p = Math.min(1, (t - t0) / 500); el.textContent = Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function chart(id, cfg) { if (G[id]) { G[id].data = cfg.data; G[id].update(); } else G[id] = new Chart($(id), cfg); }
+
+// ===== Plugin grafik =====
+const centerTxt = {id:"ct", afterDraw(c) {
+  const a = c.chartArea, x = (a.left + a.right) / 2, y = (a.top + a.bottom) / 2, x2 = c.ctx;
+  x2.save(); x2.textAlign = "center"; x2.fillStyle = css("--mute"); x2.font = "600 12px Plus Jakarta Sans,sans-serif"; x2.fillText("Total", x, y - 12);
+  x2.fillStyle = css("--ink"); x2.font = "800 30px Plus Jakarta Sans,sans-serif"; x2.fillText(totalNow, x, y + 20); x2.restore(); }};
+const valTxt = {id:"vt", afterDatasetsDraw(c) {
+  const x = c.ctx; x.save(); x.fillStyle = css("--ink"); x.font = "700 12px Plus Jakarta Sans,sans-serif"; x.textBaseline = "middle";
+  c.getDatasetMeta(0).data.forEach((b, i) => x.fillText(c.data.datasets[0].data[i], b.x + 6, b.y)); x.restore(); }};
+
+// ===== Tampilan =====
+function renderKpi() {
+  const h = count(sel("status"), "status"), tot = sel("status").length;
+  document.querySelectorAll(".kpi").forEach(b => {
+    const k = b.dataset.k;
+    tween(b.querySelector("b"), k ? (h[k] || 0) : tot);
+    b.classList.toggle("on", !!k && F.status === k);
+  });
+}
+function renderChart() {
+  const h = count(sel("status"), "status"); totalNow = sel("status").length;
+  chart("cS", {type:"doughnut", plugins:[centerTxt],
+    data:{labels:ST.map(s => s.l), datasets:[{data:ST.map(s => h[s.k] || 0), backgroundColor:ST.map(s => s.c), borderColor:css("--card"), borderWidth:4}]},
+    options:{maintainAspectRatio:false, cutout:"66%", plugins:{legend:{display:false}}, onClick:(e, el) => el.length && toggle("status", ST[el[0].index].k)}});
+  $("lg").innerHTML = ST.map(s => `<button style="--c:${s.c}" class="${F.status === s.k ? "on" : ""}" data-k="${s.k}"><i></i>${s.l} (${h[s.k] || 0})</button>`).join("");
+  const p = count(sel("pengirim"), "pengirim"), nm = Object.keys(p).sort((a, b) => p[b] - p[a]);
+  chart("cP", {type:"bar", plugins:[valTxt],
+    data:{labels:nm, datasets:[{data:nm.map(n => p[n]), borderRadius:8, backgroundColor:nm.map(n => !F.pengirim || F.pengirim === n ? "#1f8a4c" : css("--line"))}]},
+    options:{maintainAspectRatio:false, indexAxis:"y", plugins:{legend:{display:false}}, scales:{x:{grace:"15%", ticks:{precision:0}}, y:{grid:{display:false}}}, onClick:(e, el) => el.length && toggle("pengirim", nm[el[0].index])}});
+}
+function renderTabel() {
+  const data = sel().map(d => ({...d, umur:umur(d.tanggal)})).sort((a, b) => (a[sort.k] > b[sort.k] ? 1 : -1) * sort.d);
+  $("jml").textContent = `${data.length} dari ${DATA_IM.length}`;
+  $("tb").innerHTML = data.length ? data.map(d => `<tr data-no="${d.no}"><td>${tgl(d.tanggal)}</td><td>${d.umur} hari</td><td>${esc(d.pengirim)}</td><td>${esc(d.perihal)}</td><td>${esc(d.prioritas || "-")}</td><td><span class="tag" style="--c:${WARNA[d.status] || "#888"}">${esc(d.status)}</span></td></tr>`).join("")
+    : `<tr><td colspan="6">Tidak ada IM yang cocok. Hapus filter untuk melihat semua.</td></tr>`;
+  const fl = [["status", F.status], ["pengirim", F.pengirim], ["telat", F.telat && `Belum Done > ${LIMIT_HARI} hari`], ["cari", F.cari && `“${F.cari}”`]].filter(x => x[1]);
+  $("act").innerHTML = fl.length ? "Filter aktif: " + fl.map(([k, v]) => `<button class="fc" data-k="${k}">${esc(v)} ✕</button>`).join("") : "";
+  $("bell").classList.toggle("on", F.telat);
+}
+function renderPdo() {
+  const n = DATA_PDO.length, d = DATA_PDO.filter(k => k.status === "Done").length, p = Math.round(d / n * 100);
+  $("ring").style.background = `conic-gradient(#27a05a ${p}%, var(--line) 0)`;
+  $("ring").innerHTML = `<span>${p}%</span>`;
+  $("pdoTxt").innerHTML = `<span class="ck">✓</span>${d} dari ${n} kebun sudah Done`;
+  $("pdoList").innerHTML = DATA_PDO.map(k => `<span class="pk ${k.status === "Done" ? "ok" : "no"}">${esc(k.kebun)}</span>`).join("");
+}
+function render() { renderKpi(); renderChart(); renderTabel(); }
+
+// ===== Interaksi =====
+$("kpis").innerHTML = [{k:"", c:"#0b4a2a", i:"🌱", l:"Total IM"}, ...ST].map(s =>
+  `<button class="kpi" data-k="${s.k}" style="--c:${s.c}"><div class="ic">${s.i}</div><div><b>0</b><span>${s.l}</span></div></button>`).join("");
+$("kpis").onclick = e => { const b = e.target.closest(".kpi"); if (b) b.dataset.k ? toggle("status", b.dataset.k) : (Object.assign(F, {cari:"", status:"", pengirim:"", telat:false}), $("cari").value = "", render()); };
+$("lg").onclick = e => { const b = e.target.closest("button"); if (b) toggle("status", b.dataset.k); };
+$("act").onclick = e => { const b = e.target.closest(".fc"); if (!b) return; const k = b.dataset.k; F[k] = k === "telat" ? false : ""; if (k === "cari") $("cari").value = ""; render(); };
+$("cari").oninput = e => { F.cari = e.target.value; render(); };
+$("bell").onclick = () => { F.telat = !F.telat; render(); if (F.telat) $("detail").scrollIntoView(); };
+$("pdoBtn").onclick = () => { const l = $("pdoList"); l.hidden = !l.hidden; $("pdoBtn").textContent = l.hidden ? "Selengkapnya →" : "Tutup ↑"; };
+document.querySelectorAll("th.s").forEach(th => th.onclick = () => { sort = {k:th.dataset.k, d:sort.k === th.dataset.k ? -sort.d : -1}; renderTabel(); });
+$("tb").onclick = e => {
+  const r = e.target.closest("tr[data-no]"); if (!r) return;
+  const d = DATA_IM.find(x => x.no == r.dataset.no);
+  $("dlg").innerHTML = `<h3>${esc(d.perihal)}</h3><dl><dt>Pengirim</dt><dd>${esc(d.pengirim)}</dd><dt>Diterima</dt><dd>${tgl(d.tanggal)} (${umur(d.tanggal)} hari lalu)</dd><dt>Prioritas</dt><dd>${esc(d.prioritas || "-")}</dd><dt>Status</dt><dd><span class="tag" style="--c:${WARNA[d.status] || "#888"}">${esc(d.status)}</span></dd><dt>Catatan</dt><dd>${esc(d.catatan || "-")}</dd></dl><form method="dialog"><button class="btn">Tutup</button></form>`;
+  $("dlg").showModal();
+};
+$("dlg").onclick = e => { if (e.target === $("dlg")) $("dlg").close(); };
+function csv() {
+  const r = [["No","Diterima","Pengirim","Perihal","Prioritas","Status","Catatan"], ...sel().map(d => [d.no, d.tanggal, d.pengirim, d.perihal, d.prioritas, d.status, d.catatan])];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["\ufeff" + r.map(x => x.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n")], {type:"text/csv"}));
+  a.download = "tracking-im.csv"; a.click();
+}
+$("csv").onclick = csv;
+function setTema(t) {
+  document.documentElement.dataset.theme = t;
+  Chart.defaults.color = css("--mute"); Chart.defaults.borderColor = css("--line");
+  Object.values(G).forEach(c => c.destroy()); G = {}; render();
+}
+
+// ===== Mulai =====
+$("palms").innerHTML = (() => { let s = ""; for (let r = 0; r < 6; r++) { const y = 168 + r * r * 2.4 + r * 12, sc = .22 + r * .1, st = sc * 110 + 6; for (let x = 580 + (r % 2) * st / 2; x < 1250; x += st) s += `<use href="#palm" transform="translate(${x | 0} ${y | 0}) scale(${sc.toFixed(2)})"/>`; } return s; })();
+$("tgl").textContent = "Data per " + new Date().toLocaleDateString("id-ID", {dateStyle:"full"});
+hitungBel();
+renderPdo();
+setTema(matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+
+// ===== Menu samping, pengaturan, lonceng =====
+function hitungBel() { $("bn").textContent = DATA_IM.filter(telat).length; }
+function info(h, t) { $("dlg").innerHTML = `<h3>${h}</h3><p>${t}</p><form method="dialog"><button class="btn">Tutup</button></form>`; $("dlg").showModal(); }
+function pengaturan() {
+  const gelap = document.documentElement.dataset.theme === "dark";
+  $("dlg").innerHTML = `<h3>Pengaturan</h3><p>Tema tampilan</p><p><button class="btn" id="tt">Ganti ke tema ${gelap ? "terang" : "gelap"}</button></p><p>Batas hari IM belum Done (untuk lonceng)</p><p><input id="lh" type="number" min="1" value="${LIMIT_HARI}"></p><form method="dialog"><button class="btn">Selesai</button></form>`;
+  $("dlg").showModal();
+  $("tt").onclick = () => { setTema(gelap ? "light" : "dark"); $("dlg").close(); };
+  $("lh").onchange = e => { LIMIT_HARI = Math.max(1, +e.target.value || 30); hitungBel(); render(); };
+}
+document.querySelectorAll(".mn").forEach(a => a.onclick = e => {
+  e.preventDefault(); const m = a.dataset.m;
+  if (m === "dash") scrollTo({top:0}); else if (m === "detail") $("detail").scrollIntoView();
+  else if (m === "laporan") csv(); else if (m === "set") pengaturan();
+  else info("Peta Area", "Fitur peta belum tersedia karena data IM belum memiliki koordinat lokasi.");
+  if (m === "dash" || m === "detail") document.querySelectorAll(".mn").forEach(x => x.classList.toggle("on", x === a));
+});
+
+</script>
+</body>
+</html>
